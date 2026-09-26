@@ -1,69 +1,73 @@
 # Instalación
 
-Cómo instalar y ejecutar BOFA en local (sin Cursor ni MCP).
+Cómo instalar y ejecutar BOFA. Condensado desde [docs/INSTALLATION.md](https://github.com/descambiado/BOFA/blob/main/docs/INSTALLATION.md) del repositorio — esa es la fuente autoritativa si hay alguna diferencia.
+
+Hay dos caminos prácticos:
+
+1. Probar la demo offline de bounty en minutos.
+2. Levantar el stack local completo (API + UI) para desarrollo.
 
 ---
 
-## Requisitos
+## Camino más rápido: sentir BOFA primero
 
-- **Python 3.8+**
-- Git
-
----
-
-## Opción 1: Local (recomendado para CLI y agente)
+La mejor primera ejecución para entender el producto antes de conectar targets o servicios reales:
 
 ```bash
 git clone https://github.com/descambiado/BOFA
 cd BOFA
 pip install -r requirements.txt
-./bofa.sh
+python tools/demo_bounty_workspace.py --fresh
 ```
 
-Con esto puedes:
-
-- Usar el **menú CLI** (módulos, scripts, flujos).
-- Ejecutar el **agente autónomo**: `python3 tools/run_agent.py https://target.com --provider ollama`
-- Ejecutar flujos desde la opción **F** del menú o con el flow runner.
+Esto genera un workspace de demo real: imports, snapshots, deltas, findings y review queue, con artefactos Markdown/JSON bajo `data/demo_bounty_workspace/`.
 
 ---
 
-## Opción 2: Con MCP (opcional)
+## Stack local completo
 
-Para usar BOFA desde **Cursor**, **Claude Desktop** o cualquier cliente MCP:
+### Requisitos
 
-```bash
-pip install .[mcp]
-python3 mcp/bofa_mcp.py   # el cliente MCP lo invoca como subproceso
-```
+- Python 3.8+
+- Node.js 18+
+- Git
 
-Configura el cliente MCP con: comando `python3`, argumentos `ruta/a/BOFA/mcp/bofa_mcp.py`, cwd = raíz de BOFA. Ver [README del servidor MCP](https://github.com/descambiado/BOFA/blob/main/mcp/README.md) y [Integración MCP con Cursor](https://github.com/descambiado/BOFA/blob/main/docs/MCP_CURSOR_INTEGRATION.md).
+Docker es útil para algunos labs y escenarios de despliegue, pero no hace falta para sentir el flujo flagship.
 
----
-
-## Opción 3: Docker (web UI y API)
+### Instalar dependencias
 
 ```bash
 git clone https://github.com/descambiado/BOFA
 cd BOFA
-docker-compose up --build
+pip install -r requirements.txt
+npm install
 ```
 
-- Interfaz web: http://localhost:3000  
-- API: http://localhost:8000/docs  
-
----
-
-## Verificar que todo funciona
+### Levantar el frontend
 
 ```bash
-python3 tools/verify_bofa.py        # comprobación rápida
-python3 tools/verify_bofa.py --full # todos los scripts
-python3 tools/verify_bofa.py --mcp  # servidor MCP
-python3 tools/verify_bofa.py --agent # agente autónomo
+npm run dev
 ```
 
-Resultado esperado: **TODO OK**.
+### Verificación
+
+```bash
+python tools/verify_runtime_hardening.py
+python tools/verify_runtime_catalog.py
+python tools/verify_control_plane.py
+python tools/verify_bounty_system.py
+python tools/verify_auth_security.py
+python tools/demo_bounty_workspace.py --fresh
+npm run lint
+npx tsc --noEmit -p tsconfig.app.json
+npm run build
+```
+
+## Notas
+
+- El frontend usa Vite; el backend es FastAPI.
+- BOFA persiste runtime y datos de workspace en local.
+- Los labs existen, pero hoy no son la razón principal para probar BOFA.
 
 ---
 

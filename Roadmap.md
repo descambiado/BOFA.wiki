@@ -1,53 +1,35 @@
 # Roadmap
 
-Próximos pasos y direcciones de desarrollo de BOFA.
+Este roadmap es deliberadamente estrecho. BOFA no necesita más superficie aleatoria — necesita más prueba de que el flujo flagship es real, útil y memorable. Condensado desde [docs/NEXT_STEPS_AND_ROADMAP.md](https://github.com/descambiado/BOFA/blob/main/docs/NEXT_STEPS_AND_ROADMAP.md) del repositorio — esa es la fuente autoritativa si hay alguna diferencia.
 
 ---
 
-## Objetivo: arsenal completo y de referencia
+## Dirección actual
 
-BOFA aspira a ser el framework de ciberseguridad más completo en un solo proyecto:
+La versión más fuerte de BOFA hoy:
 
-- **Más herramientas**: ampliar módulos y scripts (recon, web, binary, cloud, exploit, blue, purple, etc.).
-- **Más flujos**: secuencias predefinidas con informes unificados.
-- **Inteligencia de vulnerabilidades**: CVE, explotación, plantillas (módulo `vulnerability` ya existe).
-- **Reportes estandarizados**: salida JSON/Markdown por script y por flujo.
-- **MCP y automatización**: servidor MCP estable para Cursor, Claude, etc.
-- **Calidad y extensibilidad**: core estable; certificación de módulos y tests por módulo cuando se definan.
+> Un runtime de seguridad local-first para hunting de web/API consciente de duplicados, evidencia, y copilotos de IA anclados en contexto real.
 
----
+Prioridades:
 
-## Próximos pasos (prioridad)
+1. Mejor señal para bug bounty y hunting de web/API.
+2. Mejor evidencia y reproducibilidad.
+3. Mejor onboarding y claridad de primer uso.
+4. Mejores copilotos de IA sobre artefactos reales, no automatización vaga.
 
-1. **Core cerrado**: asegurar que no falte nada en engine, config, logger, module_loader, script_validator.
-2. **Ampliar arsenal**: más scripts por categoría (recon, web, exploit, cloud, binary).
-3. **Más flujos**: nuevos YAML en `config/flows/` para casos de uso recurrentes.
-4. **Inteligencia CVE/exploit**: ampliar módulo `vulnerability` (más entradas, scripts).
-5. **Reportes**: seguir la convención REPORTS_CONVENTION; ampliar si hace falta.
-6. **Innovación**: checklist de módulo certificado, framework de tests por módulo, documentación interactiva.
+## Reglas de producto
 
----
+- Preferir profundidad sobre crecimiento de catálogo.
+- Preferir artefactos reproducibles sobre magia oculta.
+- Preferir posicionamiento honesto sobre claims inflados.
+- Preferir un flujo memorable sobre una lista larga de features.
 
-## Fases estimadas (opcional)
+## Qué evitar activamente
 
-| Fase | Descripción | Esfuerzo |
-|------|-------------|----------|
-| Compatibilidad de scripts | Revisar cada script: `--key`, YAML, códigos de salida | Alto |
-| Tests automatizados | Core + smoke (listar módulos, ejecutar ejemplo) | Medio |
-| Innovación 1 | Módulo certificado o framework de tests por módulo | Medio |
-| Innovación 2 | Documentación interactiva o salida JSON/MD estandarizada | Medio |
-| API y frontend | Verificar que usen el mismo core y contratos | Medio |
-
----
-
-## Diferenciación
-
-- **Core como framework**, no solo colección de scripts.
-- **Añadir módulos sin tocar el core**: descubrimiento automático en `scripts/<módulo>/`.
-- **Contrato explícito** (docs, YAML, parámetros `--key`).
-- **Enfoque educativo y operativo** en la misma base.
-- **Local-first, extensible**: CLI, agente, MCP opcional.
-- **Servidor MCP**: integración con Cursor, Claude Desktop y otros clientes MCP.
+- Afirmar que BOFA reemplaza cada herramienta de seguridad especializada.
+- Añadir subsistemas grandes que debiliten la historia flagship.
+- Depender de copy genérico de IA para explicar el proyecto.
+- Publicar features que no se puedan demostrar de punta a punta.
 
 ---
 

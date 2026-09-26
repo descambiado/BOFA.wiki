@@ -1,47 +1,38 @@
 # Estado actual de BOFA
 
-Resumen del estado del framework y números actuales.
+Autor: descambiado. Esta página deja claro qué parte del proyecto es hoy operativa, qué parte es educativa, y dónde está la apuesta flagship. Condensado desde [docs/STATUS.md](https://github.com/descambiado/BOFA/blob/main/docs/STATUS.md) del repositorio — esa es la fuente autoritativa si hay alguna diferencia.
 
 ---
 
-## Estado por área
+## Resumen ejecutivo
 
-| Área | Estado | Detalle |
-|------|--------|---------|
-| **Core** | ✅ Cerrado | Engine, config, logger, errors, module_loader, script_validator. Contrato claro (MODULE_CONTRACT). |
-| **CLI** | ✅ Listo | `./bofa.sh` / `cli/bofa_cli.py`. Menú, módulos, scripts, flujos (F). |
-| **Módulos y scripts** | ✅ Operativo | 20 módulos, 96 scripts. `tools/verify_bofa.py --full` → 0 fallos. |
-| **Flujos (BOFA Flow)** | ✅ Listo | 25 flujos en `config/flows/`. Informes Markdown en `reports/`. |
-| **Servidor MCP** | ✅ Listo | `mcp/bofa_mcp.py`. Opcional: `pip install .[mcp]`. |
-| **Agente autónomo** | ✅ Listo | `agents/security_agent.py`, `tools/run_agent.py`. LLM (Ollama, OpenAI, Anthropic). |
-| **Verificación** | ✅ Listo | `python3 tools/verify_bofa.py` (quick), `--full`, `--mcp`, `--agent`. |
-| **Documentación** | ✅ Actualizada | README, STATUS, AGENT, LLM_CYBERSECURITY, MCP, etc. |
+BOFA ya no es una colección de scripts. Tiene cuatro capas distintas:
+
+| Área | Estado | Lo importante |
+|------|--------|----------------|
+| **Core / Runtime / Evidence** | Operativo | Runs unificados, timeline, artifacts, export firmado, verificación offline y smoke suites. |
+| **Execution Fabric v3** | Alpha ejecutable | Grants, scope, policy, JobSpecs firmados y primer worker OCI reproducible. |
+| **Labs y UI educativa** | Útil / educativa | Sirven para aprender y practicar, pero no son el argumento principal del proyecto. |
+| **Duplicate-aware bounty** | Flagship activo | Workspaces, imports, snapshots, deltas, novelty findings, review queue y skills para reducir duplicados. |
+
+Propuesta de valor actual:
+
+> BOFA hace que la autorización, los límites y la evidencia viajen con cada run, sin dar autoridad operativa a la IA.
+
+---
+
+## Lo que NO se vende como cerrado
+
+- **Browser automation autenticada**: no está en el núcleo actual del sistema de bounty.
+- **Integración autenticada con HackerOne**: todavía no se usa su API autenticada; el modelo es `public + import first`.
+- **Auto-reporting**: BOFA no envía reportes automáticamente. Es copilot: sugiere, prioriza, y el juicio final es del hunter.
+- **Provisionador cloud**: el primer contenedor OCI ejecuta un fixture offline, pero esta alpha no crea infraestructura en una cuenta cloud. Los perfiles remotos siguen desactivados hasta publicar el digest y configurar un dispatcher con teardown real.
 
 ---
 
 ## Números actuales
 
-| Concepto | Valor |
-|----------|--------|
-| Módulos (categorías) | 20 |
-| Scripts | 96 |
-| Flujos predefinidos | 25 |
-| Herramientas MCP expuestas | 8 |
-
----
-
-## Entregables cerrados
-
-| Entregable | Estado |
-|------------|--------|
-| Core estable y cerrado | ✅ |
-| CLI, flujos, MCP, verificación | ✅ |
-| Arsenal (96 scripts, 20 módulos, 25 flujos) | ✅ |
-| LLM + ciberseguridad (doc + MCP + agente) | ✅ |
-| Zero-day y reporte (doc + reporting) | ✅ |
-| Documentación (contrato, checklist, convenciones) | ✅ |
-
-El proyecto está **listo para uso** y para seguir creciendo sin tocar el core.
+Ver los badges del [README](https://github.com/descambiado/BOFA/blob/main/README.md) para el conteo vivo de scripts y flujos — no se repiten aquí para evitar que esta página vuelva a quedar desactualizada.
 
 ---
 

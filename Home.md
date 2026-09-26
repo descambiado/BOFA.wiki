@@ -1,46 +1,40 @@
 # BOFA Wiki
 
-Bienvenido a la **Wiki** del proyecto [BOFA](https://github.com/descambiado/BOFA): framework open-source de ciberseguridad con **96 herramientas** y **25 flujos** para penetration testing, bug bounty, forense, cloud security y malware analysis.
+Bienvenido a la Wiki de [BOFA](https://github.com/descambiado/BOFA): un **execution fabric local-first para operaciones de seguridad autorizadas**, con foco en workspaces de bug bounty conscientes de duplicados, evidencia versionada y copilotos de IA controlados por política.
+
+> Esta página estaba desactualizada (describía una v2.7.0 "Best Of All Cybersecurity Suite" de pentesting/forense/malware). Reescrita el 2026-09-26 para reflejar la v3.0.0-alpha.1 real del repositorio.
 
 ---
 
-## ¿Qué es BOFA?
+## ¿Qué es BOFA hoy?
 
-**BOFA** (Cybersecurity Operations Framework Advanced) es un framework unificado con:
+- **Duplicate-aware bounty** (flagship activo): workspaces por programa, imports de scope/disclosed reports/URLs/Burp sitemaps/JS endpoints, target graph local-first, novelty y duplicate-risk scoring, review queue y skills tácticas.
+- **Runtime y evidencia** (operativo): runs, steps, labs, events y artifacts persistidos con trazabilidad por `run_id`, exports de evidencia firmados y verificables offline.
+- **Execution Fabric v3** (alpha ejecutable): grants persistidos con scope/capacidades/TTL, JobSpecs firmados con Ed25519, primer worker OCI reproducible.
+- **Labs y UI educativa**: útiles para aprender y practicar, pero ya no son el argumento principal del proyecto.
 
-- **Core estable** y CLI (`./bofa.sh`) que descubre módulos y scripts automáticamente.
-- **20 módulos**, **96 scripts**: recon, web, exploit, cloud, malware, forensics, vulnerability, reporting, zero_trust, etc.
-- **25 flujos** predefinidos: `bug_bounty_full_chain`, `vuln_to_action`, `cloud_config_review`, `malware_static_recon`, etc.
-- **Agente autónomo** con LLM (Ollama, OpenAI, Claude): loop Observe-Think-Act para pruebas guiadas por IA.
-- **Servidor MCP** (opcional): uso desde Cursor, Claude Desktop o cualquier cliente MCP. **Uso 100% local** sin MCP: CLI, flujos y agente funcionan solo con Python.
+## Lo que BOFA NO es (todavía)
 
----
+- No auto-reporta a HackerOne ni usa su API autenticada.
+- No incluye un provisionador cloud gestionado en esta alpha.
+- Los perfiles de ejecución remota siguen desactivados hasta que exista una imagen fijada por digest y un dispatcher con teardown demostrado.
 
-## Estado del proyecto
-
-| Área | Estado |
-|------|--------|
-| Core, CLI, módulos y scripts | ✅ Listo |
-| Flujos (BOFA Flow) e informes | ✅ Listo |
-| Servidor MCP | ✅ Listo (opcional) |
-| Agente autónomo (LLM) | ✅ Listo |
-| Verificación (`verify_bofa.py`) | ✅ Listo |
-| Documentación | ✅ Actualizada |
-
-**Conclusión**: BOFA está **production-ready** para uso local y para integración con clientes MCP. Ver [Status](Status) y [Roadmap](Roadmap).
+Ver el detalle honesto en [Status](Status).
 
 ---
 
 ## Quick Start
 
+Sentir el producto en 2 minutos (sin conectar targets reales):
+
 ```bash
 git clone https://github.com/descambiado/BOFA
 cd BOFA
 pip install -r requirements.txt
-./bofa.sh
+python tools/demo_bounty_workspace.py --fresh
 ```
 
-Ver [Installation](Installation) para más opciones (Docker, MCP, agente).
+Ver [Installation](Installation) para el stack local completo (frontend + API).
 
 ---
 
@@ -48,9 +42,9 @@ Ver [Installation](Installation) para más opciones (Docker, MCP, agente).
 
 | Página | Descripción |
 |--------|-------------|
-| [Status](Status) | Estado actual, números (scripts, flujos, módulos), entregables |
-| [Roadmap](Roadmap) | Próximos pasos, fases, innovación |
-| [Installation](Installation) | Instalación local, Docker, MCP, agente |
+| [Status](Status) | Qué está operativo, qué es alpha, qué no se vende como cerrado |
+| [Roadmap](Roadmap) | Dirección actual del proyecto (deliberadamente estrecha) |
+| [Installation](Installation) | Instalación local, verificación, stack completo |
 
 En el repositorio:
 
@@ -58,4 +52,4 @@ En el repositorio:
 
 ---
 
-*Por [@descambiado](https://github.com/descambiado). Versión: **v2.7.0**.*
+*Por [@descambiado](https://github.com/descambiado). Versión: **v3.0.0-alpha.1**.*
